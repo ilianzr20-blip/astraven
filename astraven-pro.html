@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="ASTRAVEN — A bilingual guide to astronomy, space exploration and the cosmos.">
+<title>ASTRAVEN — Explore the Cosmos</title>
+<style>
+:root{
+ --bg:#070b16;--bg2:#0b1222;--panel:#101a2d;--panel2:#14223a;
+ --line:rgba(193,211,239,.13);--white:#f4f6fb;--muted:#a5b1c5;
+ --gold:#d8bd83;--cyan:#83c9e8;--max:1180px;--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 12%,rgba(36,89,133,.22),transparent 36%),radial-gradient(ellipse at 8% 60%,rgba(35,55,102,.14),transparent 35%)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent)}
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,22,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{font-family:Georgia,serif;font-size:27px;font-weight:700;letter-spacing:4px;white-space:nowrap;direction:ltr}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;align-items:center;gap:28px;color:#c0cada;font-size:13px}
+.navlinks a{transition:.2s}
+.navlinks a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang,.menu{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--white);border-radius:12px;padding:9px 14px}
+.lang:hover,.menu:hover{border-color:rgba(216,189,131,.6)}
+.menu{display:none;font-size:20px;line-height:1}
+.hero{position:relative;min-height:660px;display:flex;align-items:center;padding:88px 0 94px;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,11,22,.08),rgba(7,11,22,.72)),radial-gradient(ellipse at 78% 46%,rgba(27,78,119,.32),transparent 45%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+.eyebrow,.kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{font-size:clamp(43px,6.1vw,76px);line-height:1.13;letter-spacing:-1.5px;margin:22px 0 22px;max-width:720px}
+h1 .latin{display:block;font:700 clamp(38px,5.2vw,64px)/1.1 Georgia,serif;letter-spacing:7px;direction:ltr;color:#fff;margin-bottom:16px}
+h1 .gold{color:var(--gold)}
+.lead{font-size:17px;color:#b5c1d2;max-width:590px;margin:0 0 32px;line-height:2}
+.searchbox{display:flex;max-width:570px;padding:6px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(245,248,252,.97);box-shadow:0 16px 45px rgba(0,0,0,.2)}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#172337;padding:12px 15px;font-size:14px}
+.searchbox button{border:0;border-radius:10px;background:#d8bd83;color:#111827;font-weight:700;padding:11px 22px}
+.searchbox button:hover{background:#ead5a7}
+.search-hint{font-size:11px;color:#8291a7;margin-top:12px}
+.visual{height:470px;position:relative;display:grid;place-items:center}
+.planet{width:min(330px,70vw);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 28%,#8ca9bb 0,#42647e 16%,#1d3858 39%,#0d1b32 66%,#050a14 78%);box-shadow:inset -38px -25px 65px #02050d, inset 18px 15px 40px rgba(195,222,239,.22),0 0 85px rgba(69,139,184,.22)}
+.planet:before{content:"";position:absolute;inset:14% -24%;border:1px solid rgba(216,189,131,.72);border-radius:50%;transform:rotate(-22deg);box-shadow:0 0 20px rgba(216,189,131,.12)}
+.planet:after{content:"";position:absolute;inset:23% -34%;border:1px solid rgba(130,201,232,.4);border-radius:50%;transform:rotate(32deg)}
+.orbit{position:absolute;width:420px;height:420px;border:1px solid rgba(149,190,218,.18);border-radius:50%;transform:rotate(-28deg)}
+.orbit:before,.orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+.orbit:before{top:12%;left:18%}.orbit:after{bottom:15%;right:9%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.visual-label{position:absolute;bottom:26px;right:5%;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(9,17,31,.7);backdrop-filter:blur(10px);font-size:11px;color:#c4cfdd}
+.visual-label strong{display:block;color:var(--gold);font:17px Georgia,serif;letter-spacing:1px}
+.section{padding:82px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.section-head h2{font-size:clamp(27px,3vw,38px);margin:7px 0 0;letter-spacing:-.5px}
+.section-desc{max-width:440px;color:var(--muted);font-size:13px;line-height:1.9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{position:relative;min-height:205px;padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(20,34,58,.92),rgba(11,19,34,.96));overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;top:-90px;left:-65px;background:rgba(105,166,203,.08);filter:blur(3px)}
+.card:hover{transform:translateY(-5px);border-color:rgba(131,201,232,.45);background:linear-gradient(145deg,#172943,#0d192d)}
+.card-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(216,189,131,.25);border-radius:13px;color:var(--gold);font-size:21px;margin-bottom:17px;background:rgba(216,189,131,.06)}
+.card h3{font-size:17px;margin:0 0 7px}
+.card p{font-size:12px;color:var(--muted);margin:0;max-width:310px}
+.card .arrow{position:absolute;bottom:22px;left:24px;color:var(--gold);font-size:18px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:25px;border:1px solid var(--line);border-radius:25px;background:linear-gradient(120deg,rgba(16,28,48,.96),rgba(10,17,31,.96))}
+.feature-art{min-height:310px;border-radius:18px;position:relative;overflow:hidden;background:radial-gradient(circle at 52% 47%,#d9b879 0,#9c6d45 4%,#302c39 15%,#101b30 34%,#080d19 68%)}
+.feature-art:before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(216,189,131,.62);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 50px rgba(216,189,131,.14)}
+.feature-art:after{content:"";position:absolute;width:360px;height:115px;border:2px solid rgba(216,189,131,.55);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);box-shadow:0 0 24px rgba(216,189,131,.18)}
+.feature-copy h2{font-size:30px;line-height:1.35;margin:10px 0}
+.feature-copy p{color:var(--muted);font-size:14px;line-height:2}
+.text-link{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:13px;font-weight:700;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.stat{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(16,26,45,.55);text-align:center}
+.stat strong{display:block;font:30px Georgia,serif;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted)}
+.banner{padding:36px;border-radius:22px;border:1px solid rgba(131,201,232,.2);background:linear-gradient(110deg,rgba(25,57,83,.62),rgba(14,24,43,.75));display:flex;align-items:center;justify-content:space-between;gap:25px}
+.banner h2{font-size:25px;margin:0 0 7px}.banner p{margin:0;color:var(--muted);font-size:13px}
+.banner .pill{white-space:nowrap;border:1px solid rgba(216,189,131,.45);border-radius:12px;padding:11px 17px;color:var(--gold);font-size:12px}
+footer{padding:34px 0 26px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{font:700 20px Georgia,serif;letter-spacing:3px;color:#fff;direction:ltr}
+.footer-brand span{color:var(--gold)}
+.footer-note{font-size:10px;color:#74839a;margin-top:8px}
+.no-results{display:none;color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:14px;margin-top:14px}
+[dir="ltr"] body{text-align:left}
+[dir="ltr"] .eyebrow:before{display:none}
+[dir="ltr"] .eyebrow:after{content:"";width:34px;height:1px;background:var(--gold)}
+[dir="ltr"] .visual-label{right:auto;left:5%}
+[dir="ltr"] .card .arrow{left:auto;right:24px}
+[dir="ltr"] .searchbox input{text-align:left}
+[dir="ltr"] .feature-art{grid-column:2;grid-row:1}
+@media(max-width:850px){
+ .nav{height:72px}.navlinks{gap:15px;font-size:12px}
+ .hero{min-height:auto;padding:70px 0}.hero-grid{grid-template-columns:1fr;gap:20px}
+ .hero-copy{order:1}.visual{order:2;height:350px}.planet{width:250px}.orbit{width:330px;height:330px}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+ .wrap{width:calc(100% - 32px)}
+ .nav{height:68px}.brand{font-size:23px;letter-spacing:3px}
+ .menu{display:block}.navlinks{display:none;position:absolute;top:68px;right:0;left:0;padding:18px 22px;background:#0b1222;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:13px}
+ .navlinks.open{display:flex}
+ .hero{padding:58px 0 45px}.hero-grid{gap:8px}
+ h1{font-size:43px;margin:18px 0}.lead{font-size:14px}
+ .visual{height:285px}.planet{width:205px}.orbit{width:275px;height:275px}
+ .visual-label{bottom:5px;font-size:10px}
+ .section{padding:58px 0}.section-head{align-items:start;flex-direction:column;gap:10px}
+ .cards{grid-template-columns:1fr}.card{min-height:170px;padding:21px}
+ .feature{grid-template-columns:1fr;padding:14px;gap:20px}.feature-art{min-height:220px;grid-row:1;grid-column:1}
+ .feature-copy h2{font-size:25px}
+ .stats{gap:8px}.stat{padding:15px 6px}.stat strong{font-size:24px}
+ .banner{padding:24px;align-items:flex-start;flex-direction:column}.banner h2{font-size:22px}
+ .searchbox button{padding:10px 14px}.searchbox input{font-size:12px;padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#" aria-label="ASTRAVEN home">ASTRA<span>VEN</span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#encyclopedia" data-fa="دانشنامه" data-en="Encyclopedia">دانشنامه</a>
+   <a href="#discover" data-fa="اکتشاف" data-en="Discover">اکتشاف</a>
+   <a href="#lab" data-fa="آزمایشگاه فضایی" data-en="Space Lab">آزمایشگاه فضایی</a>
+   <a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
+   <button class="menu" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <div class="eyebrow" data-fa="دانشنامه جهانی نجوم و فضا" data-en="A GLOBAL ASTRONOMY & SPACE ENCYCLOPEDIA">دانشنامه جهانی نجوم و فضا</div>
+   <h1><span class="latin">ASTRAVEN</span><span data-fa="دروازه‌ای به <span class='gold'>بی‌کرانگی</span>" data-en="Your gateway to the <span class='gold'>infinite</span>">دروازه‌ای به <span class="gold">بی‌کرانگی</span></span></h1>
+   <p class="lead" data-fa="از جهان‌های نزدیک تا دورترین کهکشان‌ها؛ دانش، اکتشاف و شگفتی‌های کیهان را در یک تجربه علمی و زنده دنبال کن." data-en="From nearby worlds to the most distant galaxies — explore the science, discoveries and wonders of the cosmos in one immersive destination.">از جهان‌های نزدیک تا دورترین کهکشان‌ها؛ دانش، اکتشاف و شگفتی‌های کیهان را در یک تجربه علمی و زنده دنبال کن.</p>
+   <form class="searchbox" id="searchForm">
+    <input id="searchInput" type="search" placeholder="یک موضوع را جست‌وجو کن؛ مثلاً سیاه‌چاله" aria-label="جست‌وجو">
+    <button type="submit" data-fa="جست‌وجو" data-en="Search">جست‌وجو</button>
+   </form>
+   <div class="search-hint" data-fa="کاوش را با یک پرسش آغاز کن." data-en="Begin your exploration with a question.">کاوش را با یک پرسش آغاز کن.</div>
+  </div>
+  <div class="visual" aria-label="Abstract planetary illustration">
+   <div class="orbit"></div><div class="planet"></div>
+   <div class="visual-label"><strong>BEYOND THE KNOWN</strong><span data-fa="جهان، هنوز پر از ناشناخته‌هاست" data-en="The universe is still full of mysteries">جهان، هنوز پر از ناشناخته‌هاست</span></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="encyclopedia">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="kicker" data-fa="نقشه دانش" data-en="THE KNOWLEDGE MAP">نقشه دانش</div><h2 data-fa="جهان را بخش‌به‌بخش کشف کن" data-en="Explore the universe, one field at a time">جهان را بخش‌به‌بخش کشف کن</h2></div>
+   <p class="section-desc" data-fa="از مبانی کیهان‌شناسی تا فناوری‌های رصدی؛ مسیرهای دانش ASTRAVEN برای کشف عمیق‌تر جهان طراحی شده‌اند." data-en="From the foundations of cosmology to observational technology, ASTRAVEN's knowledge paths are designed for deeper discovery.">از مبانی کیهان‌شناسی تا فناوری‌های رصدی؛ مسیرهای دانش ASTRAVEN برای کشف عمیق‌تر جهان طراحی شده‌اند.</p>
+  </div>
+  <div class="cards" id="categoryCards">
+   <a class="card" href="#discover" data-search="universe cosmology big bang جهان کیهان شناسی مهبانگ"><div class="card-icon">✧</div><h3 data-fa="جهان و کیهان‌شناسی" data-en="Universe & Cosmology">جهان و کیهان‌شناسی</h3><p data-fa="آغاز جهان، ساختار کیهانی، ماده تاریک و انرژی تاریک." data-en="The origin of the universe, cosmic structure, dark matter and dark energy.">آغاز جهان، ساختار کیهانی، ماده تاریک و انرژی تاریک.</p><span class="arrow">↗</span></a>
+   <a class="card" href="#discover" data-search="solar system planets moons منظومه شمسی سیارات قمرها"><div class="card-icon">◉</div><h3 data-fa="منظومه شمسی" data-en="Solar System">منظومه شمسی</h3><p data-fa="خورشید، سیارات، قمرها، سیارک‌ها و دنباله‌دارها." data-en="The Sun, planets, moons, asteroids and comets.">خورشید، سیارات، قمرها، سیارک‌ها و دنباله‌دارها.</p><span class="arrow">↗</span></a>
+   <a class="card" href="#discover" data-search="stars galaxies black holes nebulae ستارگان کهکشان سیاه چاله سحابی"><div class="card-icon">✦</div><h3 data-fa="ستارگان و کهکشان‌ها" data-en="Stars & Galaxies">ستارگان و کهکشان‌ها</h3><p data-fa="چرخه عمر ستاره‌ها، سحابی‌ها، ابرنواخترها و سیاه‌چاله‌ها." data-en="Stellar life cycles, nebulae, supernovae and black holes.">چرخه عمر ستاره‌ها، سحابی‌ها، ابرنواخترها و سیاه‌چاله‌ها.</p><span class="arrow">↗</span></a>
+   <a class="card" href="#discover" data-search="telescopes observatories hubble webb تلسکوپ رصدخانه هابل وب"><div class="card-icon">⌕</div><h3 data-fa="تلسکوپ‌ها و رصدخانه‌ها" data-en="Telescopes & Observatories">تلسکوپ‌ها و رصدخانه‌ها</h3><p data-fa="ابزارهایی که پنجره ما به ژرفای فضا هستند." data-en="The instruments that open our window to deep space.">ابزارهایی که پنجره ما به ژرفای فضا هستند.</p><span class="arrow">↗</span></a>
+   <a class="card" href="#discover" data-search="space exploration missions spacecraft اکتشاف فضایی ماموریت فضاپیما"><div class="card-icon">⟡</div><h3 data-fa="اکتشافات فضایی" data-en="Space Exploration">اکتشافات فضایی</h3><p data-fa="مأموریت‌ها، فضاپیماها، کاوشگرها و سفرهای انسانی." data-en="Missions, spacecraft, robotic probes and human spaceflight.">مأموریت‌ها، فضاپیماها، کاوشگرها و سفرهای انسانی.</p><span class="arrow">↗</span></a>
+   <a class="card" href="#discover" data-search="physics astrophysics gravity relativity فیزیک اخترفیزیک گرانش نسبیت"><div class="card-icon">∿</div><h3 data-fa="فیزیک و اخترفیزیک" data-en="Physics & Astrophysics">فیزیک و اخترفیزیک</h3><p data-fa="گرانش، نسبیت، امواج گرانشی و قوانین کیهان." data-en="Gravity, relativity, gravitational waves and cosmic laws.">گرانش، نسبیت، امواج گرانشی و قوانین کیهان.</p><span class="arrow">↗</span></a>
+  </div>
+  <div class="no-results" id="noResults" data-fa="موضوعی با این عبارت پیدا نشد. عبارت دیگری را امتحان کن." data-en="No matching topic found. Try another search term.">موضوعی با این عبارت پیدا نشد. عبارت دیگری را امتحان کن.</div>
+ </div>
+</section>
+<section class="section" id="discover">
+ <div class="wrap">
+  <div class="feature">
+   <div class="feature-art" aria-label="Abstract black hole illustration"></div>
+   <div class="feature-copy">
+    <div class="kicker" data-fa="پرونده ویژه · ۰۱" data-en="FEATURED DOSSIER · 01">پرونده ویژه · ۰۱</div>
+    <h2 data-fa="سیاه‌چاله‌ها؛ جایی که فضا و زمان دگرگون می‌شوند" data-en="Black Holes: Where Space and Time Are Transformed">سیاه‌چاله‌ها؛ جایی که فضا و زمان دگرگون می‌شوند</h2>
+    <p data-fa="سیاه‌چاله‌ها از شگفت‌انگیزترین پیش‌بینی‌های نسبیت عام‌اند؛ نواحی‌ای از فضا-زمان که گرانش در آن‌ها چنان نیرومند است که حتی نور نیز نمی‌تواند بگریزد. این پرونده، راهی برای ورود به یکی از عمیق‌ترین رازهای اخترفیزیک است." data-en="Black holes are among the most extraordinary predictions of general relativity: regions of spacetime where gravity is so intense that even light cannot escape. This dossier is an introduction to one of astrophysics' deepest mysteries.">سیاه‌چاله‌ها از شگفت‌انگیزترین پیش‌بینی‌های نسبیت عام‌اند؛ نواحی‌ای از فضا-زمان که گرانش در آن‌ها چنان نیرومند است که حتی نور نیز نمی‌تواند بگریزد. این پرونده، راهی برای ورود به یکی از عمیق‌ترین رازهای اخترفیزیک است.</p>
+    <a class="text-link" href="#encyclopedia"><span data-fa="ورود به مسیر دانش" data-en="Explore the knowledge paths">ورود به مسیر دانش</span> <span>↗</span></a>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>∞</strong><span data-fa="پرسش‌های بی‌پایان" data-en="Endless questions">پرسش‌های بی‌پایان</span></div>
+   <div class="stat"><strong>2</strong><span data-fa="زبان؛ فارسی و انگلیسی" data-en="Languages: Persian & English">زبان؛ فارسی و انگلیسی</span></div>
+   <div class="stat"><strong>1</strong><span data-fa="جهان برای کشف کردن" data-en="Universe to explore">جهان برای کشف کردن</span></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="lab">
+ <div class="wrap">
+  <div class="banner">
+   <div><div class="kicker" data-fa="به‌زودی در ASTRAVEN" data-en="COMING TO ASTRAVEN">به‌زودی در ASTRAVEN</div><h2 data-fa="از خواندن فراتر برو؛ جهان را تجربه کن." data-en="Go beyond reading. Experience the universe.">از خواندن فراتر برو؛ جهان را تجربه کن.</h2><p data-fa="آزمایشگاه فضایی، ابزارهای تعاملی و تجربه‌های یادگیری در مسیر توسعه قرار دارند." data-en="Space Lab, interactive tools and learning experiences are on the roadmap.">آزمایشگاه فضایی، ابزارهای تعاملی و تجربه‌های یادگیری در مسیر توسعه قرار دارند.</p></div>
+   <a class="pill" href="#about" data-fa="درباره پروژه" data-en="About the project">درباره پروژه</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer id="about">
+ <div class="wrap footer-row">
+  <div><div class="footer-brand">ASTRA<span>VEN</span></div><div class="footer-note" data-fa="دانشنامه‌ای برای کنجکاوانِ کیهان." data-en="An encyclopedia for the curious minds of the cosmos.">دانشنامه‌ای برای کنجکاوانِ کیهان.</div></div>
+  <div data-fa="© ASTRAVEN — نسخه اولیه" data-en="© ASTRAVEN — Early edition">© ASTRAVEN — نسخه اولیه</div>
+ </div>
+</footer>
+<script>
+const langBtn=document.getElementById('langBtn');
+const nav=document.getElementById('navlinks');
+const menuBtn=document.getElementById('menuBtn');
+const searchForm=document.getElementById('searchForm');
+const searchInput=document.getElementById('searchInput');
+const cards=[...document.querySelectorAll('.card')];
+const noResults=document.getElementById('noResults');
+let language=localStorage.getItem('astraven-language')||'fa';
+function setLanguage(lang){
+ language=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+ document.querySelectorAll('[data-fa][data-en]').forEach(el=>{
+   const value=el.dataset[lang];
+   if(value!==undefined) el.innerHTML=value;
+ });
+ searchInput.placeholder=lang==='fa'?'یک موضوع را جست‌وجو کن؛ مثلاً سیاه‌چاله':'Search a topic, e.g. black holes';
+ searchInput.setAttribute('aria-label',lang==='fa'?'جست‌وجو':'Search');
+ langBtn.textContent=lang==='fa'?'EN':'فا';
+ langBtn.setAttribute('aria-label',lang==='fa'?'Switch to English':'تغییر به فارسی');
+ document.title=lang==='fa'?'ASTRAVEN — دانشنامه نجوم و فضا':'ASTRAVEN — Astronomy & Space Encyclopedia';
+ localStorage.setItem('astraven-language',lang);
+}
+langBtn.addEventListener('click',()=>setLanguage(language==='fa'?'en':'fa'));
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+searchForm.addEventListener('submit',e=>{
+ e.preventDefault();
+ const q=searchInput.value.trim().toLocaleLowerCase();
+ let visible=0;
+ cards.forEach(card=>{
+   const text=(card.innerText+' '+card.dataset.search).toLocaleLowerCase();
+   const match=!q||text.includes(q);
+   card.style.display=match?'':'none';
+   if(match)visible++;
+ });
+ noResults.style.display=visible?'none':'block';
+ document.getElementById('encyclopedia').scrollIntoView({behavior:'smooth'});
+});
+setLanguage(language);
+</script>
+</body>
+</html>
